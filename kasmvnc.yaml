@@ -1,0 +1,41 @@
+# Tuned for slow or lossy links. Defaults: /usr/share/kasmvnc/kasmvnc_defaults.yaml
+desktop:
+  resolution:
+    width: 1280
+    height: 720
+  allow_resize: true
+  pixel_depth: 24
+
+network:
+  protocol: http
+  interface: 0.0.0.0
+  websocket_port: 8444
+  ssl:
+    require_ssl: false
+  udp:
+    public_ip: 127.0.0.1
+
+encoding:
+  max_frame_rate: 20
+  rect_encoding_mode:
+    min_quality: 4
+    max_quality: 7
+    consider_lossless_quality: 10
+    rectangle_compress_threads: auto
+  video_encoding_mode:
+    jpeg_quality: -1
+    webp_quality: -1
+    max_resolution:
+      width: 1280
+      height: 720
+    scaling_algorithm: progressive_bilinear
+
+command_line:
+  prompt: false
+
+# Behind Docker every client arrives from the same gateway IP, and a browser's
+# first unauthenticated request counts as a failure, so the blacklist locks
+# everyone out. The port is published on localhost only.
+security:
+  brute_force_protection:
+    blacklist_threshold: 0

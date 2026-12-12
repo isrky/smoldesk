@@ -1,0 +1,2 @@
+xsetroot -solid '#202020'
+chromium --start-maximized &

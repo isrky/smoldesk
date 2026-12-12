@@ -1,0 +1,22 @@
+services:
+  smoldesk:
+    build: .
+    image: smoldesk
+    container_name: smoldesk
+    # Fixed hostname: Chromium ties its profile lock to it.
+    hostname: smoldesk
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Private only. Reach it over an SSH tunnel or a VPN.
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8444}:8444"
+    volumes:
+      - home:/home/desk
+    shm_size: 1gb
+    # Lets Chromium keep its own sandbox (user namespaces) inside the container.
+    cap_add:
+      - SYS_ADMIN
+
+volumes:
+  home:

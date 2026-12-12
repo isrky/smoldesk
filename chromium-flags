@@ -1,0 +1,2 @@
+# Sourced by /usr/bin/chromium. Fewer animated frames = less data on a slow link.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disable-smooth-scrolling --force-prefers-reduced-motion --disable-gpu --no-first-run --no-default-browser-check --hide-crash-restore-bubble ${EXTRA_CHROMIUM_FLAGS:-}"
